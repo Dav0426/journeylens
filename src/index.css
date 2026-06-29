@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Thème sombre — bleu nuit + violet électrique + corail */
+  :root,
+  .dark {
+    --bg: 225 55% 6%;
+    --surface: 223 42% 11%;
+    --surface2: 221 38% 15%;
+    --border: 220 30% 23%;
+    --text: 213 32% 93%;
+    --muted: 216 17% 62%;
+    --accent: 256 92% 70%;
+    --cyan: 190 90% 56%;
+    --coral: 13 90% 66%;
+    --success: 152 62% 48%;
+    --danger: 0 76% 68%;
+    --warning: 40 92% 62%;
+  }
+  .light {
+    --bg: 220 36% 96%;
+    --surface: 0 0% 100%;
+    --surface2: 220 30% 93%;
+    --border: 220 22% 85%;
+    --text: 224 44% 14%;
+    --muted: 218 16% 40%;
+    --accent: 256 78% 56%;
+    --cyan: 192 80% 42%;
+    --coral: 13 78% 52%;
+    --success: 152 60% 36%;
+    --danger: 0 66% 50%;
+    --warning: 38 78% 44%;
+  }
+
+  * { border-color: hsl(var(--border)); }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-ink font-sans antialiased; margin: 0; }
+  ::selection { background: hsl(var(--accent) / 0.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-2.5 py-1 text-xs font-medium text-muted; }
+  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg; }
+  .animate-in { animation: jl-fade 0.3s ease both; }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes jl-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  #print-report, #print-report * { visibility: visible !important; }
+  #print-report { position: absolute; left: 0; top: 0; width: 100%; padding: 24px 32px; background: #fff; color: #0b1020; }
+  @page { margin: 14mm; }
+}
